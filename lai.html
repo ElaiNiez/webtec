@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Shop COE Generator</title>
+  <link rel="stylesheet" href="lai.css"> 
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <h1>Magic Shop</h1>
+
+  <!-- Form Page -->
+  <div class="form-container" id="formPage">
+
+    <label for="empName">Employee Name:</label>
+    <input type="text" id="empName" placeholder="Enter employee name">
+    <div id="errName" class="error"></div>
+
+    <label for="position">Position:</label>
+    <select id="position">
+      <option value="" disabled selected>Select Position</option>
+      <option>Software Engineer</option>
+      <option>Designer</option>
+      <option>Accountant</option>
+      <option>HR Officer</option>
+    </select>
+    <div id="errPosition" class="error"></div>
+
+    <label for="department">Department:</label>
+    <select id="department">
+      <option value="" disabled selected>Select Department</option>
+      <option>IT Department</option>
+      <option>Creative Department</option>
+      <option>Finance Department</option>
+      <option>Human Resources</option>
+    </select>
+    <div id="errDepartment" class="error"></div>
+
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate" max="">
+    <div id="errStartDate" class="error"></div>
+
+    <label for="endDate">End Date (optional):</label>
+    <input type="date" id="endDate" min="">
+    <div id="errEndDate" class="error"></div>
+
+    <button onclick="generateCOE()">Generate Certificate</button>
+  </div>
+
+  <!-- Certificate Page -->
+  <div class="certificate-container" id="certPage" style="display:none;">
+    <div class="certificate" id="certificate">
+      <!-- Watermark -->
+      <img src="logo.png" class="watermark" alt="Watermark Logo">
+      
+      <div class="certificate-content">
+        <h2>Certificate of Employment</h2>
+        <p>
+          This is to certify that <strong id="certName"></strong> has been employed as a 
+          <strong id="certPosition"></strong> in the 
+          <strong id="certDepartment"></strong> from 
+          <strong id="certStart"></strong> to <strong id="certEnd"></strong>.
+        </p>
+        <p>This certification is issued upon the request of the employee for any legal purpose it may serve.</p>
+
+        <div class="footer">
+          <img src="signature.png" class="signature" alt="CEO Signature">
+          <h5>Jeon Jungkook<br>Chief Executive Officer</h5>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button onclick="openImage()">Download Certificate</button>
+      <button onclick="backToForm()">Back</button>
+    </div>
+  </div>
+  <script src="lai.js"></script>
+</body>
+</html>
